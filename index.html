@@ -107,7 +107,7 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 8px;display:flex;flex-dire
 .quick-row>label,.q-label{font-size:12.5px;font-weight:700;color:#3b4859}
 .quick select{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe;font-size:13px}
 .quick input[type=time],.quick input[type=number]{padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe;font-variant-numeric:tabular-nums}
-.quick input[type=time]{width:112px}
+.quick input[type=time]{width:140px}
 .quick input[type=number]{width:74px}
 .schedgrid{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .schedgrid h3{grid-column:1/-1;font-size:13.5px;color:#3b4859}
@@ -120,14 +120,15 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 8px;display:flex;flex-dire
 /* ---------- table ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:100%}
-#dayTable{min-width:960px}
+#dayTable{min-width:1100px}
 #dayTable th,#dayTable td{padding:7px 8px;border-bottom:1px solid var(--line-2);text-align:center;white-space:nowrap}
 #dayTable thead th{
   position:sticky;top:0;z-index:3;background:#f7f9fc;font-size:11.5px;color:#4a5a70;font-weight:800;
   border-bottom:1px solid var(--line);letter-spacing:.01em;
 }
 #dayTable tbody tr:hover td{background:#fafcff}
-#dayTable td.c-date{text-align:left;font-weight:700;position:sticky;left:0;z-index:2;background:#fff;min-width:78px}
+#dayTable td.c-date{text-align:left;font-weight:700;position:sticky;left:0;z-index:2;background:#fff;min-width:96px}
+#dayTable thead th.c-date{left:0;z-index:5}
 #dayTable tbody tr.sat td{background:#f7fbff}
 #dayTable tbody tr.sun td{background:#fef8f8}
 #dayTable tbody tr.sat td.c-date{background:#f2f8ff}
@@ -142,7 +143,14 @@ tr.sat .dow{color:var(--sat)}
 tr.sun .dow{color:var(--sun)}
 #dayTable select.sel{max-width:152px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px}
 #dayTable select.sel-sched{max-width:120px;font-size:12px}
-#dayTable input[type=time]{width:112px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;font-variant-numeric:tabular-nums}
+#dayTable input[type=time]{width:140px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 미입력 날짜: 시간 칸을 바로 고칠 수 있다는 것을 점선 테두리로 표시 */
+#dayTable tbody tr[data-type="none"] input[type=time]{border-style:dashed;border-color:#c3d1e3;background:#fcfdff}
+#dayTable tbody tr[data-type="none"] input[type=time]:focus{border-style:solid}
+#dayTable tbody tr[data-type="none"] td.c-type select{color:#8a97a8}
+.rowcopy{border:0;background:transparent;color:#b6c2d2;font-size:14px;line-height:1;cursor:pointer;padding:2px 0 2px 5px;vertical-align:1px}
+.rowcopy:hover{color:var(--brand-2)}
+#dayTable tr[data-type="off"] .rowcopy,#dayTable tr[data-type="absent"] .rowcopy{opacity:.5}
 #dayTable input[type=number]{width:62px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;text-align:right}
 #dayTable input:disabled{background:#f3f5f9;color:#b3bdcb;border-color:#e8ecf2}
 #dayTable td.c-calc{font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px}
@@ -157,6 +165,7 @@ body[data-mode="full"] .col-weekly,body[data-mode="part"] .only-full{display:non
 body[data-mode="full"] .only-part{display:none}
 .legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.mob-only{display:none}
 
 /* ---------- weeks ---------- */
 #weekTable{min-width:640px;font-size:13.5px}
@@ -249,10 +258,11 @@ table.mini .h{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:6p
   .brand .sub{display:none}
   .card{padding:13px;border-radius:14px}
   main{padding:12px 10px 8px}
-  #dayTable{min-width:900px}
+  #dayTable{min-width:1040px}
   .netbox strong{font-size:23px}
   .stickybar .sb-inner{gap:12px}
   .sb-note{display:none}
+  .mob-only{display:inline}
 }
 @media (max-width:420px){
   .seg-btn{padding:7px 9px;font-size:12px}
@@ -263,7 +273,7 @@ table.mini .h{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:6p
 @media print{
   @page{size:A4;margin:12mm}
   body{background:#fff;padding:0;font-size:11pt}
-  .no-print,.topbar,.stickybar,.toast{display:none!important}
+  .no-print,.topbar,.stickybar,.toast,.mob-only{display:none!important}
   .print-only{display:block!important}
   main{padding:0;gap:10px;max-width:none}
   .card{box-shadow:none;border:1px solid #c9ced6;border-radius:0;padding:10px 12px;break-inside:auto}
@@ -491,10 +501,10 @@ table.mini .h{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:6p
       <div class="quick-row">
         <label for="qPreset">시차 프리셋</label>
         <select id="qPreset"></select>
-        <input id="qIn" type="time" step="600" aria-label="출근 시간">
+        <input id="qIn" type="time" step="60" aria-label="출근 시간">
         <span class="unit">~</span>
-        <input id="qOut" type="time" step="600" aria-label="퇴근 시간">
-        <input id="qBrk" type="number" min="0" max="240" step="10" value="60" aria-label="휴게 시간(분)">
+        <input id="qOut" type="time" step="60" aria-label="퇴근 시간">
+        <input id="qBrk" type="number" min="0" max="240" step="1" value="60" aria-label="휴게 시간(분)">
         <span class="unit">분 휴게</span>
       </div>
       <div class="quick-row">
@@ -510,7 +520,7 @@ table.mini .h{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:6p
         <button type="button" class="btn btn-sm" data-bulk="all">이 달 전체</button>
         <button type="button" class="btn btn-sm btn-ghost" data-bulk="off">선택 요일 휴무</button>
       </div>
-      <p class="hint">프리셋을 고르면 출퇴근 시간이 채워집니다. 시차가 다른 날은 아래 표에서 그 날만 고치면 됩니다.</p>
+      <p class="hint" id="quickHint">프리셋을 고르면 출퇴근 시간이 채워집니다. 시간을 직접 고치면 자동으로 <b>직접 입력</b>이 되고, 그 시간으로 아래에 일괄 적용됩니다. 시차가 다른 날은 일별 표에서 그 날만 고치면 됩니다.</p>
     </div>
 
     <div class="schedgrid only-full" id="schedGrid">
@@ -528,7 +538,7 @@ table.mini .h{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:6p
         <span><i style="background:#f2f8ff"></i>토</span>
         <span><i style="background:#fff5f5"></i>일</span>
       </div>
-      <span class="hint" id="tableHint">출퇴근을 입력하면 실근로·연장·야간이 자동 계산됩니다.</span>
+      <span class="hint" id="tableHint">시간을 입력하면 실근로·연장·야간이 자동 계산되고, 미입력 날짜는 정상근무로 바뀝니다.</span>
     </div>
     <div class="table-wrap">
       <table id="dayTable">
@@ -1222,6 +1232,14 @@ function renderQuick(){
     });
     var p0 = PRESETS[0];
     $('#qIn').value = p0.in; $('#qOut').value = p0.out; $('#qBrk').value = p0.brk;
+    /* 프리셋을 고른 뒤에도 시간을 자유롭게 고칠 수 있게 — 직접 고치면 '직접 입력'으로 바꾼다 */
+    ['qIn', 'qOut', 'qBrk'].forEach(function(id){
+      var el = $('#' + id);
+      if (!el) return;
+      var markCustom = function(){ if (sel.value !== 'custom') sel.value = 'custom'; };
+      el.addEventListener('input', markCustom);
+      el.addEventListener('change', markCustom);
+    });
   }
 }
 
@@ -1275,12 +1293,13 @@ function renderTable(){
     if (dow === 0) tr.classList.add('sun');
     if (dow === 6) tr.classList.add('sat');
     tr.innerHTML =
-      '<td class="c-date"><span class="dnum">' + Number(date.slice(8)) + '</span><span class="dow">' + DOW[dow] + '</span></td>' +
+      '<td class="c-date"><span class="dnum">' + Number(date.slice(8)) + '</span><span class="dow">' + DOW[dow] + '</span>'
+        + '<button type="button" class="rowcopy no-print" data-copy="' + date + '" title="이전 날 시간 복사" aria-label="' + date + ' 이전 날 시간 복사">↓</button></td>' +
       '<td class="c-type"><select class="sel" data-f="type" aria-label="' + date + ' 근무유형">' + typeOptions() + '</select></td>' +
       '<td class="c-sched col-sched"><select class="sel sel-sched" data-f="sched" aria-label="' + date + ' 소정 시차">' + schedOptions(rec) + '</select></td>' +
-      '<td class="c-in"><input type="time" step="600" data-f="in" aria-label="' + date + ' 출근"></td>' +
-      '<td class="c-out"><input type="time" step="600" data-f="out" aria-label="' + date + ' 퇴근"></td>' +
-      '<td class="c-brk"><input type="number" min="0" max="240" step="10" data-f="brk" aria-label="' + date + ' 휴게(분)"></td>' +
+      '<td class="c-in"><input type="time" step="60" data-f="in" aria-label="' + date + ' 출근"></td>' +
+      '<td class="c-out"><input type="time" step="60" data-f="out" aria-label="' + date + ' 퇴근"></td>' +
+      '<td class="c-brk"><input type="number" min="0" max="240" step="1" data-f="brk" aria-label="' + date + ' 휴게(분)"></td>' +
       '<td class="c-calc" data-cell="work"></td>' +
       '<td class="c-calc" data-cell="ot"></td>' +
       '<td class="c-calc" data-cell="night"></td>' +
@@ -1304,10 +1323,14 @@ function syncRow(tr, rec){
 function applyRowState(tr, rec){
   var t = (rec && rec.type) || 'none';
   tr.dataset.type = t;
-  var editable = (t === 'work' || t === 'holiday' || t === 'weekly');
+  /* 미입력·정상근무·공휴일·주휴일은 시간을 바로 고칠 수 있고, 휴무·결근만 잠긴다 */
+  var editable = (t !== 'off' && t !== 'absent');
   ['in','out','brk'].forEach(function(f){
     var el = $('[data-f="' + f + '"]', tr);
-    if (el) el.disabled = !editable;
+    if (!el) return;
+    el.disabled = !editable;
+    if (el.disabled){ el.title = '근무유형을 정상근무로 바꾸면 시간을 고칠 수 있습니다'; }
+    else { el.removeAttribute('title'); }
   });
   var s = $('[data-f="sched"]', tr);
   if (s) s.disabled = (t === 'none' || t === 'off' || t === 'absent');
@@ -1364,8 +1387,9 @@ function updateRows(res, cfg){
   $('#tfHoliday').textContent = hoursShort(t.holidayMin);
   $('#tfWeekly').textContent = res.isPart ? hoursShort(t.weeklyHolidayMin) : '-';
   $('#tfPay').innerHTML = won(sumRows(res)) + '<span style="display:block;font-weight:400;font-size:10.5px;color:#8a97a8">주휴·주 단위 연장은 명세에 합산</span>';
-  $('#tableHint').textContent = monthLabel() + ' · ' + (state.mode === 'full' ? '정규직 모드' : '아르바이트 모드')
-    + ' · 일급은 참고 금액(주 40시간 초과 연장은 주차에서 정산)';
+  $('#tableHint').innerHTML = monthLabel() + ' · ' + (state.mode === 'full' ? '정규직 모드' : '아르바이트 모드')
+    + ' · 시간을 고치면 바로 반영 · 일급은 참고 금액(주 40시간 초과 연장은 주차에서 정산)'
+    + '<span class="mob-only"> · 표를 옆으로 밀면 퇴근·휴게·계산 열이 보입니다</span>';
 }
 function sumRows(res){
   return res.rows.reduce(function(s, r){ return s + r.displayPay; }, 0);
@@ -1689,16 +1713,33 @@ function bind(){
   }
 
   var body = $('#dayBody');
-  body.addEventListener('change', function(e){
+  function syncRowType(tr, rec){
+    var t = $('[data-f="type"]', tr);
+    if (!t) return;
+    if (rec.type === 'none' && (rec.in || rec.out)){
+      /* 미입력 날짜에 시간을 입력하는 순간 정상근무로 전환 */
+      rec.type = 'work';
+      t.value = 'work';
+      applyRowState(tr, rec);
+    } else if (rec.type === 'work' && !rec.in && !rec.out){
+      /* 출퇴근을 모두 지우면 미입력으로 되돌린다 */
+      rec.type = 'none';
+      t.value = 'none';
+      applyRowState(tr, rec);
+    }
+  }
+  function onDayField(e){
     var el = e.target;
     var tr = el.closest ? el.closest('tr[data-date]') : null;
     if (!tr) return;
     var date = tr.dataset.date;
     var f = el.dataset.f;
+    if (!f) return;
     var rec = ensureRec(date);
     if (f === 'type'){
+      if (rec.type === el.value){ applyRowState(tr, rec); return; }
       rec.type = el.value;
-      if (rec.type === 'work' && !rec.in){
+      if ((rec.type === 'work' || rec.type === 'holiday') && !rec.in){
         var qi = $('#qIn').value, qo = $('#qOut').value;
         if (qi && qo){ rec.in = qi; rec.out = qo; rec.brk = num($('#qBrk').value); }
       }
@@ -1707,10 +1748,40 @@ function bind(){
       var p = PRESETS.filter(function(x){ return x.key === el.value; })[0];
       if (p){ rec.sIn = p.in; rec.sOut = p.out; rec.sBrk = p.brk; }
       else if (el.value === 'off'){ rec.type = 'off'; applyRowState(tr, rec); }
-    } else if (f === 'in'){ rec.in = el.value; }
-    else if (f === 'out'){ rec.out = el.value; }
-    else if (f === 'brk'){ rec.brk = num(el.value); }
+    } else if (f === 'in' || f === 'out'){
+      rec[f] = el.value || '';
+      syncRowType(tr, rec);
+    } else if (f === 'brk'){
+      rec.brk = el.value === '' ? 0 : num(el.value);
+    }
+    /* 별도 적용 버튼 없이 입력 즉시 계산·합산에 반영 */
     updateAll();
+  }
+  /* input: 타이핑 즉시 반영 / change: 피커·포커스 이동으로 확정될 때 */
+  body.addEventListener('input', onDayField);
+  body.addEventListener('change', onDayField);
+
+  /* 이전 날 시간 복사 */
+  body.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!btn) return;
+    var date = btn.dataset.copy;
+    var dates = monthDates();
+    var idx = dates.indexOf(date);
+    if (idx <= 0){ toast('이전 날 기록이 없습니다'); return; }
+    var prev = getDayRec(dates[idx - 1]);
+    var hasTime = !!(prev.in && prev.out);
+    if (!hasTime && prev.type !== 'off' && prev.type !== 'absent'){
+      toast('이전 날(' + Number(dates[idx - 1].slice(8)) + '일)에 입력된 시간이 없습니다');
+      return;
+    }
+    var rec = ensureRec(date);
+    rec.type = prev.type;
+    rec.in = prev.in || ''; rec.out = prev.out || ''; rec.brk = num(prev.brk);
+    if (prev.sIn){ rec.sIn = prev.sIn; rec.sOut = prev.sOut; rec.sBrk = num(prev.sBrk); }
+    if (rowMap[date]){ syncRow(rowMap[date], rec); applyRowState(rowMap[date], rec); }
+    updateAll();
+    toast('이전 날(' + Number(dates[idx - 1].slice(8)) + '일) 시간을 복사했습니다');
   });
 
   var weekBody = $('#weekBody');
